@@ -18,6 +18,8 @@ Welcome to the IoTEC wiki!
 
 4. 目标：一套控制代码，实现一键跨云边部署并保证整个应用的启动运行。
 
+5. 预计下次讨论，2024.7.4
+
 资源链接：
 
 https://nevada.app.box.com/s/pj9jllvzk943qwk6qomtdnyxm47w69p6
