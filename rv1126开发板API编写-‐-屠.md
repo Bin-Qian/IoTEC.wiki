@@ -1,6 +1,7 @@
 ## 7/3
 ### VMware Workstation安装步骤
-公众号搜索安装包 跟步骤下载安装
+公众号搜索安装包 跟步骤下载安装\
+链接：https://mp.weixin.qq.com/s?__biz=MzkzMTA5NjM4NA==&mid=2247559258&idx=1&sn=cbd0bbd59748aaa4f390b5d1379b8f1c&chksm=c2739a75f50413636cd1ea4d799cde122391911052f5d748e4ef0441346e085cc11f456a90a5&scene=21&ascene=78&devicetype=android-31&version=28001e44&nettype=cmnet&abtest_cookie=AAACAA%3D%3D&lang=zh_CN&countrycode=CN&exportkey=n_ChQIAhIQvGJcKrfUfkBU4yyZ1ekC3hLiAQIE97dBBAEAAAAAAMYxI0hXO3oAAAAOpnltbLcz9gKNyK89dVj0zz9Ej0raFJqa0otF%2FY2qIp3rDMH0rcfQ4TGTr0ObqzdMeyaSuYD%2B3aC5Nfjq%2FsJ57a4bToNYWRTcoutzcU70zHBnmgMZj2%2FPxOPZgyl9cYVvH9K0vFwPmCgrHQVTBjN9NfMRcaCvrtPv%2BAbASZs8K61J0uGCeXz4XEjPf6vSuAOq%2BsDqWJVh0OCaPsewo8mzz7FXJcWFXg1BaWZl6XCVb%2Bpfd4ZgEfRMdbZQUT41gsyOl501%2FSMUsXSedmc%3D&pass_ticket=SMYaIqUqoq%2F5AE8QKuqqJjVO%2B3cmusmM%2FISE5h10CLEyl8B5zBfjQair0L6fz2No&wx_header=3
 
 ### 打开EASY-EAI虚拟机过程
 1.下载EASY-EAI文件夹（师兄硬盘有）到自己电脑上。（建议不安装在D盘）\
