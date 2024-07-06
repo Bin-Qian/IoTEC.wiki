@@ -85,7 +85,7 @@ HTTP（全称：Hyper Text Transfer Protocol，超文本传输协议）是互联
 ![image](https://github.com/Bin-Qian/IoTEC/assets/174588240/90a31083-b302-4e8a-93ea-d8357516d4bf)
 
 # 初步了解kubeEdge，看了和项目所需功能相似的文章
-文章链接：https://kubeedge.io/docs/architecture/edge/edged/
+文章链接：https://kubeedge.io/docs/architecture/edge/edged/ \
 Edged是一个边缘节点模块，用来管理pod的生命周期，主要功能是在边缘节点部署容量化工作负载或应用程序。许多模块协同工作实现edged的功能。
 ## Pod管理器的主要职责是：
 > 1.接收并处理来自metamanager的pod添加、删除、修改的信息。
@@ -95,4 +95,5 @@ Edged是一个边缘节点模块，用来管理pod的生命周期，主要功能
 > 5.定期清理无主pod
 ## Pod生命周期事件生成器
 主要职责：有助于监控pod的边缘状态，每秒使用探针探测pod的有效性和就绪性，并将每个pod的信息更新到pod状态管理器。\
+
 概念比较抽象，看不懂流程图。_chatgpt说kubeEdge可以用在rv1126上，但真实性存疑。_
