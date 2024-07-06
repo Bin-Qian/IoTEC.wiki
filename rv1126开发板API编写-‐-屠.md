@@ -84,7 +84,7 @@ HTTP（全称：Hyper Text Transfer Protocol，超文本传输协议）是互联
 
 ![image](https://github.com/Bin-Qian/IoTEC/assets/174588240/90a31083-b302-4e8a-93ea-d8357516d4bf)
 
-# 初步了解kubeEdge，看了和项目所需功能相似的文章
+# 7/6 初步了解kubeEdge，看了和项目所需功能相似的文章
 文章链接：https://kubeedge.io/docs/architecture/edge/edged/ \
 Edged是一个边缘节点模块，用来管理pod的生命周期，主要功能是在边缘节点部署容量化工作负载或应用程序。许多模块协同工作实现edged的功能。\
 模块如下图：
