@@ -45,7 +45,7 @@ cd EASY-EAI-Toolkit-C-Demo/netProtocol-mqtt/
 ./build.sh //Makefile
 ```
 ### 例程运行
-    通过按键Ctrl+Shift+T创建一个新窗口(terminal)，执行adb shell命令，进入板卡运行环境。(没成功进入）\
+通过按键Ctrl+Shift+T创建一个新窗口(terminal)，执行adb shell命令，进入板卡运行环境。(没成功进入）\
 进入板卡后，定位到例程上传的位置，如下所示：
 ```
 cd /userdata/Demo
