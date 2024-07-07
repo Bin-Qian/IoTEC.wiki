@@ -126,4 +126,7 @@ kubeedge和agent之间用mqtt协议实现通信，具体函数EASY-EAI板子给�
 2.研究kubeedge是否能支持该芯片（rv1126），后续要用kubeedge做控制。\
 3.板子连接问题有待解决，解决后先实现板子和自己电脑是否能应用mqtt协议互通。(板子接触不良问题排查）
 
+### 板子连上后使用kubeedge的原生agent试试可不可以部署
+![image](https://github.com/Bin-Qian/IoTEC/assets/174588240/55be56a2-3b8a-432f-91e9-c8f090576f13)
+
 
