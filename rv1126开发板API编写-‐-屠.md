@@ -61,6 +61,14 @@ cd /userdata/Demo
 ### 运行效果
 两个terminal之间进行通信。
 
+### mosquitto.h API文档
+文档链接：https://mosquitto.org/api/files/mosquitto-h.html
+我认为可能用到的库函数：\
+![image](https://github.com/Bin-Qian/IoTEC/assets/174588240/2f277d2f-f65e-4dd7-b6dd-cb35056e6e08)
+![image](https://github.com/Bin-Qian/IoTEC/assets/174588240/58c4e9d2-7825-4120-9795-e67a8f560893)
+![image](https://github.com/Bin-Qian/IoTEC/assets/174588240/a3be4620-e839-4b4d-ac8a-ac7b7c4a4bbd)
+
+
 ## http/https
 HTTP（全称：Hyper Text Transfer Protocol，超文本传输协议）是互联网上应用最为广泛的一种网络协议，是一个客户端和服务器请求和应答标准，用于从WWW服务器传输超文本到本地的传输协议。\
 而HTTPS（全称：Hyper Text Transfer Protocol over SecureSocket Layer）是以安全为目标的HTTP通道，在原有HTTP的基础上通过传输加密和身份认证（即增加SSL/TSL安全访问协议）保证了传输过程的安全性。
