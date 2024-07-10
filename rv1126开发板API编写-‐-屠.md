@@ -129,4 +129,48 @@ kubeedge和agent之间用mqtt协议实现通信，具体函数EASY-EAI板子给�
 ### 板子连上后使用kubeedge的原生agent试试可不可以部署
 ![image](https://github.com/Bin-Qian/IoTEC/assets/174588240/55be56a2-3b8a-432f-91e9-c8f090576f13)
 
+# 7/10 EASY-EAI的mqtt例程测试
+尝试使用官方给出的demo测试能否通信，遇到问题：无法编译成功。\
+修改了CMakeLists.txt的路径、新建了生成的目标文件的路径并调整权限为所有人可修改（后续可以改为私人）后，成功编译。但仍有问题：未安装mqtt服务器。\
+## CMakeLists.txt修改后如下：
+```
+cmake_minimum_required(VERSION 2.8.4)
 
+STRING(REGEX REPLACE ".*/(.*)" "\\1" CURRENT_FOLDER ${CMAKE_CURRENT_SOURCE_DIR} )
+MESSAGE("current project: " ${CURRENT_FOLDER})
+
+set(CMAKE_SYSTEM_NAME Linux)
+set(CMAKE_CROSSCOMPILING TRUE)
+
+cmake_host_system_information(RESULT arch_value QUERY OS_PLATFORM)
+
+if(NOT "${arch_value}" STREQUAL "armv7l")
+   include ($ENV{HOME}/develop_emvironment/files/cross.cmake)
+endif()
+
+project(${CURRENT_FOLDER})
+add_definitions(-Wall)
+
+set(toolkit_root ${CMAKE_CURRENT_SOURCE_DIR}/../easyeai-api)
+
+# -I
+set(api_inc
+	${CMAKE_SOURCE_DIR}/include
+	)
+
+#--------------------------
+# test-mqtt
+#--------------------------
+# link_directories(${CMAKE_SOURCE_DIR}/libs) #-L
+add_executable(test-mqtt_publish test-mqtt_publish.c) #-o
+add_executable(test-mqtt_subscription test-mqtt_subscription.c) #-o
+
+target_link_libraries(test-mqtt_publish mosquitto    crypto ssl pthread stdc++) #-l
+target_link_libraries(test-mqtt_subscription mosquitto    crypto ssl pthread stdc++) #-l
+
+target_include_directories(test-mqtt_publish PRIVATE ${api_inc}) #-I
+target_include_directories(test-mqtt_subscription PRIVATE ${api_inc}) #-I
+```
+
+## 尝试安装mqtt.server。由于无法联网，无法完成下载和安装，明天去实验室接网线试试。
+安装mqtt服务器的步骤：https://blog.csdn.net/weixin_46990523/article/details/127527464?ops_request_misc=&request_id=&biz_id=102&utm_term=%E5%AE%89%E8%A3%85mosquitto%E6%9C%8D%E5%8A%A1&utm_medium=distribute.pc_search_result.none-task-blog-2~all~sobaiduweb~default-1-127527464.142^v100^pc_search_result_base9&spm=1018.2226.3001.4187
