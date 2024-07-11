@@ -160,7 +160,7 @@ cd /userdata/Demo
 ```
 运行例程命令如下所示：
 ```
-./test-tcpclient  //不确定有没有改自动寻址
+./test-tcpclient  //指定服务端ip地址为192.157.137.1
 ```
 
 ## 计算机-服务端
