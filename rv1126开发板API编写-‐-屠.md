@@ -42,7 +42,7 @@ git clone https://github.com/EASY-EAI/EASY-EAI-Toolkit-C-Demo.git
 进入到对应的例程目录执行编译操作，具体命令如下所示：
 ```
 cd EASY-EAI-Toolkit-C-Demo/netProtocol-mqtt/
-./build.sh //Makefile
+./build.sh 
 ```
 ### 例程运行
 通过按键Ctrl+Shift+T创建一个新窗口(terminal)，执行adb shell命令，进入板卡运行环境。(没成功进入）\
@@ -131,46 +131,211 @@ kubeedge和agent之间用mqtt协议实现通信，具体函数EASY-EAI板子给�
 
 # 7/10 EASY-EAI的mqtt例程测试
 尝试使用官方给出的demo测试能否通信，遇到问题：无法编译成功。\
-修改了CMakeLists.txt的路径、新建了生成的目标文件的路径并调整权限为所有人可修改（后续可以改为私人）后，成功编译。但仍有问题：未安装mqtt服务器。\
-## CMakeLists.txt修改后如下：
+新建了生成的目标文件的路径并调整权限为所有人可修改（后续可以改为私人）后，成功编译。但仍显示连接失败。mqtt部分暂时搁置。
+
+# 7/11 tcp例程测试，并实现开发板与计算机之间的tcp通信
+## 准备工作
+进入EASY-EAI编译环境：
 ```
-cmake_minimum_required(VERSION 2.8.4)
-
-STRING(REGEX REPLACE ".*/(.*)" "\\1" CURRENT_FOLDER ${CMAKE_CURRENT_SOURCE_DIR} )
-MESSAGE("current project: " ${CURRENT_FOLDER})
-
-set(CMAKE_SYSTEM_NAME Linux)
-set(CMAKE_CROSSCOMPILING TRUE)
-
-cmake_host_system_information(RESULT arch_value QUERY OS_PLATFORM)
-
-if(NOT "${arch_value}" STREQUAL "armv7l")
-   include ($ENV{HOME}/develop_emvironment/files/cross.cmake)
-endif()
-
-project(${CURRENT_FOLDER})
-add_definitions(-Wall)
-
-set(toolkit_root ${CMAKE_CURRENT_SOURCE_DIR}/../easyeai-api)
-
-# -I
-set(api_inc
-	${CMAKE_SOURCE_DIR}/include
-	)
-
-#--------------------------
-# test-mqtt
-#--------------------------
-# link_directories(${CMAKE_SOURCE_DIR}/libs) #-L
-add_executable(test-mqtt_publish test-mqtt_publish.c) #-o
-add_executable(test-mqtt_subscription test-mqtt_subscription.c) #-o
-
-target_link_libraries(test-mqtt_publish mosquitto    crypto ssl pthread stdc++) #-l
-target_link_libraries(test-mqtt_subscription mosquitto    crypto ssl pthread stdc++) #-l
-
-target_include_directories(test-mqtt_publish PRIVATE ${api_inc}) #-I
-target_include_directories(test-mqtt_subscription PRIVATE ${api_inc}) #-I
+    cd ~/develop_environment
+    ./run.sh
 ```
 
-## 尝试安装mqtt.server。由于无法联网，无法完成下载和安装，明天去实验室接网线试试。
-安装mqtt服务器的步骤：https://blog.csdn.net/weixin_46990523/article/details/127527464?ops_request_misc=&request_id=&biz_id=102&utm_term=%E5%AE%89%E8%A3%85mosquitto%E6%9C%8D%E5%8A%A1&utm_medium=distribute.pc_search_result.none-task-blog-2~all~sobaiduweb~default-1-127527464.142^v100^pc_search_result_base9&spm=1018.2226.3001.4187
+编译tcp例程程序：
+```
+    cd /opt
+    cd EASY-EAI-Toolkit 
+    cd EASY-EAI-Toolkit-C-Demo/p...-net..._tcp
+    ./build.sh 
+```
+
+## 板卡-客户端
+进入板卡环境：
+```
+adb shell
+```
+进入板卡后，定位到例程上传的位置，如下所示：
+```
+cd /userdata/Demo
+```
+运行例程命令如下所示：
+```
+./test-tcpclient  //不确定有没有改自动寻址
+```
+
+## 计算机-服务端
+服务端代码如下:
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#include <stdint.h>
+
+#pragma comment(lib, "ws2_32.lib")
+
+static int inet_generic_ntop(struct sockaddr* src, char* ip, int size)
+{
+    struct sockaddr_in* inet4;
+    struct sockaddr_in6* inet6;
+
+    switch (src->sa_family)
+    {
+    case AF_INET:
+        inet4 = (struct sockaddr_in*)src;
+        if (inet_ntop(AF_INET, (void*)&inet4->sin_addr, ip, size) == NULL) {
+            return -1;
+        }
+        return 0;
+    case AF_INET6:
+        inet6 = (struct sockaddr_in6*)src;
+        if (inet_ntop(AF_INET6, (void*)&inet6->sin6_addr, ip, size) == NULL) {
+            return -1;
+        }
+        return 0;
+    default:
+        return -1;
+    }
+}
+
+static int inet_generic_port(struct sockaddr* src, int* port)
+{
+    struct sockaddr_in* inet4;
+    struct sockaddr_in6* inet6;
+
+    switch (src->sa_family)
+    {
+    case AF_INET:
+        inet4 = (struct sockaddr_in*)src;
+        if (port) {
+            *port = ntohs(inet4->sin_port);
+        }
+        else {
+            return -1;
+        }
+        return 0;
+    case AF_INET6:
+        inet6 = (struct sockaddr_in6*)src;
+        if (port) {
+            *port = ntohs(inet6->sin6_port);
+        }
+        else {
+            return -1;
+        }
+        return 0;
+    default:
+        return -1;
+    }
+}
+
+int tcp_server_accept(int server_socket, char* cliIp, int* pCliPort)
+{
+    struct sockaddr_storage addr;
+    int addr_len = sizeof(addr);
+
+    int client_socket = accept(server_socket, (struct sockaddr*)&addr, &addr_len);
+    if (client_socket == -1) {
+        printf("accept() failed with error: %d\n", WSAGetLastError());
+        return -1;
+    }
+
+    if (cliIp) {
+        if (-1 == inet_generic_ntop((struct sockaddr*)&addr, cliIp, 128)) {
+            return -1;
+        }
+    }
+    if (pCliPort) {
+        if (-1 == inet_generic_port((struct sockaddr*)&addr, pCliPort)) {
+            return -1;
+        }
+    }
+
+    return client_socket;
+}
+
+static int tcp_server_create(const char* service)
+{
+    int family = AF_INET; // address family, AF_INET means IPv4
+
+    // 1. open tcp server socket
+    int listen_fd = socket(family, SOCK_STREAM, 0);
+    if (listen_fd < 0) {
+        printf("socket() failed with error: %d\n", WSAGetLastError());
+        return -1;
+    }
+
+    // 1.1. set socket reuse
+    int on = 1;
+    if (setsockopt(listen_fd, SOL_SOCKET, SO_REUSEADDR, (const char*)&on, sizeof(on)) == -1) {
+        printf("setsockopt() failed with error: %d\n", WSAGetLastError());
+        return -1;
+    }
+
+    // 2. bind
+    struct sockaddr_in srvaddr = { 0 };
+    srvaddr.sin_family = family;
+    srvaddr.sin_port = htons(atoi(service));
+    srvaddr.sin_addr.s_addr = INADDR_ANY;  // Bind to any available IP address
+    if (bind(listen_fd, (struct sockaddr*)&srvaddr, sizeof(srvaddr)) == -1) {
+        printf("bind() failed with error: %d\n", WSAGetLastError());
+        return -1;
+    }
+
+    // 3. listen
+    if (listen(listen_fd, 1024) == -1) {
+        printf("listen() failed with error: %d\n", WSAGetLastError());
+        return -1;
+    }
+
+    return listen_fd;
+}
+
+int main(void)
+{
+    WSADATA wsaData;
+    if (WSAStartup(MAKEWORD(2, 2), &wsaData) != 0) {
+        printf("WSAStartup failed with error: %d\n", WSAGetLastError());
+        return -1;
+    }
+
+    char sendBuf[128] = "I am server";
+
+    int server_socket = tcp_server_create("8080");
+    if (server_socket == -1) {
+        printf("Failed to create server socket.\n");
+        WSACleanup();
+        return -1;
+    }
+
+    printf("Server is running and waiting for connections...\n");
+
+    while (1) {
+        char client_ip[128] = { 0 };
+        int client_port;
+        int client_socket = tcp_server_accept(server_socket, client_ip, &client_port);
+
+        if (client_socket == -1) {
+            printf("Failed to accept client connection.\n");
+            continue;
+        }
+
+        printf("Client connected [ip: %s, port: %d]\n", client_ip, client_port);
+
+        send(client_socket, sendBuf, strlen(sendBuf), 0);
+
+        char recvBuf[128] = { 0 };
+        int recv_len = recv(client_socket, recvBuf, sizeof(recvBuf), 0);
+        if (recv_len > 0) {
+            printf("Received from client: %s\n", recvBuf);
+        }
+
+        closesocket(client_socket);
+    }
+
+    closesocket(server_socket);
+    WSACleanup();
+
+    return 0;
+}
+```
