@@ -145,7 +145,7 @@ kubeedge和agent之间用mqtt协议实现通信，具体函数EASY-EAI板子给�
 ```
     cd /opt
     cd EASY-EAI-Toolkit 
-    cd EASY-EAI-Toolkit-C-Demo/p...-net..._tcp
+    cd EASY-EAI-Toolkit-C-Demo/peripheral-network_tcp
     ./build.sh 
 ```
 
@@ -339,3 +339,15 @@ int main(void)
     return 0;
 }
 ```
+
+## 问题与解决
+1.虚拟机环境配置的差异导致一开始我的虚拟机无法编译，但同样代码在潘师哥的虚拟机上编译成功。根据报的错修改了路径，可执行文件成功保存在板卡中。\
+2.在同一台虚拟机上实现同一ip地址上的tcp通信成功，但需要解决的是计算机与板卡进行通信（后期是板卡与云端进行通信）。windows系统不能支持例程的服务端程序，因此要重新编写一个在windows终端上运行的服务端程序，使服务端始终保持开启状态接受client的连接。\
+3.计算机和板卡连同一热点（id：EASY 密码：12345678），确保在同一局域网下，却无法ping通，请教了师哥后帮忙重装了开发板系统。\
+4.仍保持在同一局域网下，计算机可以ping到板卡，板卡却无法ping到计算机，请教了师哥发现是防火墙的问题，修改了防火墙配置后实现了第一次tcp通信。
+
+## 实现截图
+服务端：
+![8ddde56850caa1d094f59bed4e42010](https://github.com/Bin-Qian/IoTEC/assets/174588240/2add30ae-ab4f-46fd-b1a2-438b90f99126)
+客户端：
+![5abb6c6a5cbd65ca29e0ffbcbf426b4](https://github.com/Bin-Qian/IoTEC/assets/174588240/4441c2e0-b505-421e-a74d-64e3dccdf275)
