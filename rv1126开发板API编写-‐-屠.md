@@ -361,7 +361,7 @@ int main(void)
 ![15544f79467d7a8df545e0a3438e9fa](https://github.com/user-attachments/assets/2f9de731-740d-46e7-8b3d-cab841fd9470)
 
 ## 源文件
-服务端项目路径：C:/云端协同小小分队/tcp_picture/tcp_picture/tcp_picture.c
+服务端项目路径：C:/云端协同小小分队/tcp_picture/tcp_picture/tcp_picture.c\
 服务端代码：
 ```
 #include <stdio.h>
@@ -471,7 +471,7 @@ int main(void)
 }
 ```
 
-客户端源文件路径：（进入编译环境）/opt/EASY-EAI-Toolkit/EASY-EAI-Toolkit-C-Demo/peripheral-network_tcp/test-picture-tcpclient.c
+客户端源文件路径：（进入编译环境）/opt/EASY-EAI-Toolkit/EASY-EAI-Toolkit-C-Demo/peripheral-network_tcp/test-picture-tcpclient.c\
 客户端代码：
 ```
 #include <unistd.h>
