@@ -346,15 +346,16 @@ int main(void)
 客户端：
 ![5abb6c6a5cbd65ca29e0ffbcbf426b4](https://github.com/Bin-Qian/IoTEC/assets/174588240/4441c2e0-b505-421e-a74d-64e3dccdf275)
 
-# 7/13 服务端向客户端发送照片
-## 实现截图
+# 7/13 TCP协议-模型图片的上传下载
+## 服务端向客户端发送照片
+### 实现截图
 服务端获取并发送照片路径为：C:/image/image.jpg\
 ![0e50a9195ab7590e1002c85c83f0c60](https://github.com/user-attachments/assets/582d47f3-4d6e-439d-aa91-e79b3ece915a)
 
 客户端接收并保存照片路径为：/tcp-recv/picture/received_image.jpg\
 ![15544f79467d7a8df545e0a3438e9fa](https://github.com/user-attachments/assets/2f9de731-740d-46e7-8b3d-cab841fd9470)
 
-## 源文件
+### 源文件
 服务端项目路径：C:/云边协同小小分队/tcp_picture/tcp_picture.sln\
 服务端代码：
 ```
@@ -542,13 +543,13 @@ int main(void)
 }
 ```
 
-# 服务端向客户端发送模型
-## 实现截图
+## 服务端向客户端发送模型
+### 实现截图
 服务端获取并发送模型路径为：C:/image/model.pt
 客户端接收并保存模型路径为：/tcp-recv/model/received_model.pt
 ![image](https://github.com/user-attachments/assets/7db8203a-9d65-4acc-af04-bf64d6211b86)
 
-## 源文件
+### 源文件
 服务端项目路径：C:/云边协同小小分队/tcp_model/tcp_model.sln\
 服务端代码：
 ```
@@ -736,17 +737,17 @@ int main(void)
 }
 ```
 
-# 验证板子是否接收到文件
+## 验证板子是否接收到文件
 虚拟机终端输入adb指令，将板子中的文件复制到虚拟机。
 
-## 检查图片是否被接收
+### 检查图片是否被接收
 指令：'adb pull /tcp-recv/picture/received_image.jpg'\
 在虚拟机中打开：
 ![d4f9eaf2a10b2681735c22d2dfcadff](https://github.com/user-attachments/assets/6717c1dd-790d-40ab-9676-b91cc858a3e1)
 
-## 检查模型是否被接收
+### 检查模型是否被接收
 指令：'adb pull /tcp-recv/model/received_model.pt'\
 ![image](https://github.com/user-attachments/assets/d966562e-9a8d-4e03-88dc-55e5f15b7d45)
 
-# TCP部分目标
+## TCP部分目标
 目前照片和模型的传输是分开运行实现的，并且只支持服务端发往客户端，后续要把照片和模型的双向通信的服务端部分整合到一个API函数中，实现服务端保持打开状态时，板子收到不同指令可以实现互传。
