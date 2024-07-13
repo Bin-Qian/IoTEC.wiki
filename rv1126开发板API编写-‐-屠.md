@@ -351,3 +351,200 @@ int main(void)
 ![8ddde56850caa1d094f59bed4e42010](https://github.com/Bin-Qian/IoTEC/assets/174588240/2add30ae-ab4f-46fd-b1a2-438b90f99126)
 客户端：
 ![5abb6c6a5cbd65ca29e0ffbcbf426b4](https://github.com/Bin-Qian/IoTEC/assets/174588240/4441c2e0-b505-421e-a74d-64e3dccdf275)
+
+# 7/13 服务端向客户端发送照片
+## 实现截图
+服务端获取并发送照片路径为：C:/image/image.jpg\
+![0e50a9195ab7590e1002c85c83f0c60](https://github.com/user-attachments/assets/582d47f3-4d6e-439d-aa91-e79b3ece915a)
+
+客户端接收并保存照片路径为：/media/received_image.jpg\
+![15544f79467d7a8df545e0a3438e9fa](https://github.com/user-attachments/assets/2f9de731-740d-46e7-8b3d-cab841fd9470)
+
+## 源文件
+服务端项目路径：C:/云端协同小小分队/tcp_picture/tcp_picture/tcp_picture.c
+服务端代码：
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#include <stdint.h>
+
+#pragma comment(lib, "ws2_32.lib")
+
+#define PORT "8080"
+#define BUFFER_SIZE 1024
+
+int tcp_server_create(const char* service)
+{
+    int family = AF_INET; // address family, AF_INET means IPv4
+
+    // 1. open tcp server socket
+    int listen_fd = socket(family, SOCK_STREAM, 0);
+    if (listen_fd < 0) {
+        printf("socket() failed with error: %d\n", WSAGetLastError());
+        return -1;
+    }
+
+    // 1.1. set socket reuse
+    int on = 1;
+    if (setsockopt(listen_fd, SOL_SOCKET, SO_REUSEADDR, (const char*)&on, sizeof(on)) == -1) {
+        printf("setsockopt() failed with error: %d\n", WSAGetLastError());
+        return -1;
+    }
+
+    // 2. bind
+    struct sockaddr_in srvaddr = { 0 };
+    srvaddr.sin_family = family;
+    srvaddr.sin_port = htons(atoi(service));
+    srvaddr.sin_addr.s_addr = INADDR_ANY;  // Bind to any available IP address
+    if (bind(listen_fd, (struct sockaddr*)&srvaddr, sizeof(srvaddr)) == -1) {
+        printf("bind() failed with error: %d\n", WSAGetLastError());
+        return -1;
+    }
+
+    // 3. listen
+    if (listen(listen_fd, 1024) == -1) {
+        printf("listen() failed with error: %d\n", WSAGetLastError());
+        return -1;
+    }
+
+    return listen_fd;
+}
+
+void send_file(SOCKET client_socket, const char* filename)
+{
+    FILE* file = fopen(filename, "rb");
+    if (!file) {
+        printf("Failed to open file: %s\n", filename);
+        return;
+    }
+
+    char buffer[BUFFER_SIZE];
+    size_t bytes_read;
+
+    while ((bytes_read = fread(buffer, 1, BUFFER_SIZE, file)) > 0) {
+        send(client_socket, buffer, bytes_read, 0);
+    }
+
+    fclose(file);
+    printf("File sent successfully.\n");
+}
+
+int main(void)
+{
+    WSADATA wsaData;
+    if (WSAStartup(MAKEWORD(2, 2), &wsaData) != 0) {
+        printf("WSAStartup failed with error: %d\n", WSAGetLastError());
+        return -1;
+    }
+
+    int server_socket = tcp_server_create(PORT);
+    if (server_socket == -1) {
+        printf("Failed to create server socket.\n");
+        WSACleanup();
+        return -1;
+    }
+
+    printf("Server is running and waiting for connections...\n");
+
+    while (1) {
+        struct sockaddr_in client_addr;
+        int client_addr_size = sizeof(client_addr);
+        SOCKET client_socket = accept(server_socket, (struct sockaddr*)&client_addr, &client_addr_size);
+
+        if (client_socket == INVALID_SOCKET) {
+            printf("accept() failed with error: %d\n", WSAGetLastError());
+            continue;
+        }
+
+        printf("Client connected.\n");
+        send_file(client_socket, "C:/image/image.jpg"); // 替换成你要传输的图片路径
+        closesocket(client_socket);
+    }
+
+    closesocket(server_socket);
+    WSACleanup();
+
+    return 0;
+}
+```
+
+客户端源文件路径：（进入编译环境）/opt/EASY-EAI-Toolkit/EASY-EAI-Toolkit-C-Demo/peripheral-network_tcp/test-picture-tcpclient.c
+客户端代码：
+```
+#include <unistd.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <arpa/inet.h>
+
+#define BUFFER_SIZE 1024
+
+/**
+ * create a socket fd and connect to (host, service)
+ */
+static int tcp_client_create(const char *host, const char *service)
+{    
+    // 1. open tcp client socket
+    int client_socket = socket(AF_INET, SOCK_STREAM, 0);
+    if (client_socket < 0) {
+        perror("socket");
+        return -1;
+    }
+
+    // 2. client connect server
+    struct sockaddr_in server_addr = {0}; // server information
+    memset(&server_addr, 0, sizeof(server_addr));
+    server_addr.sin_family = AF_INET;
+    server_addr.sin_port = htons(atoi(service));
+    if (inet_pton(AF_INET, host, &server_addr.sin_addr) <= 0) {
+        perror("inet_pton");
+        return -1;
+    }
+    if (connect(client_socket, (struct sockaddr*)&server_addr, sizeof(server_addr)) < 0) {
+        perror("connect");
+        return -1;
+    }
+
+    return client_socket;
+}
+
+int main(void)
+{
+    int client_socket = tcp_client_create("192.168.137.1", "8080");
+    if (client_socket < 0) {
+        printf("Failed to create client socket.\n");
+        return -1;
+    }
+
+    // 修改存储路径为 "/home/user/images/received_image.jpg"
+    FILE *file = fopen("/media/received_image.jpg", "wb");
+    if (!file) {
+        perror("fopen");
+        close(client_socket);
+        return -1;
+    }
+
+    char buffer[BUFFER_SIZE];
+    int bytes_received;
+
+    // 读取服务器发送的文件数据
+    while ((bytes_received = read(client_socket, buffer, BUFFER_SIZE)) > 0) {
+        fwrite(buffer, 1, bytes_received, file);
+    }
+
+    if (bytes_received < 0) {
+        perror("read");
+    }
+
+    fclose(file);
+    close(client_socket);
+
+    printf("File received successfully.\n");
+
+    return 0;
+}
+```
+
