@@ -746,11 +746,12 @@ int main(void)
 虚拟机终端输入adb指令，将板子中的文件复制到虚拟机。
 
 ## 检查图片是否被接收
-指令：'adb pull /tcp-recv/picture/received_image.jpg'
+指令：'adb pull /tcp-recv/picture/received_image.jpg'\
 在虚拟机中打开：
 ![d4f9eaf2a10b2681735c22d2dfcadff](https://github.com/user-attachments/assets/6717c1dd-790d-40ab-9676-b91cc858a3e1)
 
 ## 检查模型是否被接收
-指令：'adb pull /tcp-recv/model/received_model.pt'
+指令：'adb pull /tcp-recv/model/received_model.pt'\
 ![image](https://github.com/user-attachments/assets/d966562e-9a8d-4e03-88dc-55e5f15b7d45)
 
+# 目前照片和模型的传输是分开运行实现的，并且只支持服务端发往客户端，后续要把照片和模型的双向通信的服务端部分整合到一个API函数中，实现服务端保持打开状态时，板子收到不同指令可以实现互传。
