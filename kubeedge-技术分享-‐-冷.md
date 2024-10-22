@@ -37,4 +37,10 @@
 
 ![image](https://github.com/user-attachments/assets/4b0874ae-8f58-4ceb-9540-2d9c0a2fa92f)
 
-# 
+![image](https://github.com/user-attachments/assets/898a228f-a3b8-4eff-820f-1b8f4b369376)
+
+
+# 目前的问题：
+（1） 设备的信息需要更新到device twin
+（2） edgecore和cloudcore之间是怎么协调设备信息并调用设备运行模型的
+（3） 仔细研究kubeedge device crd
