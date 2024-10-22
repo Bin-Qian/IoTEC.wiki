@@ -15,5 +15,22 @@
   （2）在笔记本上根据博客搭建emqx
 
 博客链接：https://blog.csdn.net/xiaolong1126626497/article/details/134280836?ops_request_misc=%257B%2522request%255Fid%2522%253A%2522E13FC482-C6A6-43B8-9396-D1806FFC5ACB%2522%252C%2522scm%2522%253A%252220140713.130102334..%2522%257D&request_id=E13FC482-C6A6-43B8-9396-D1806FFC5ACB&biz_id=0&utm_medium=distribute.pc_search_result.none-task-blog-2~all~top_positive~default-1-134280836-null-null.142^v100^pc_search_result_base5&utm_term=emqx&spm=1018.2226.3001.4187
-   
+
+![e85c74e23b3fa13377ac26839848334](https://github.com/user-attachments/assets/76fbf24f-d195-40e1-ad5f-793ca3e727a4)
+
+ 
+![2e7224526c9844b72b666042b0a1c9a](https://github.com/user-attachments/assets/b71edee1-138d-461e-9dd2-3c43812387cb)
+
   （3）在device和cloud编写代码，让其同时订阅一个主题，mqtt broker地址设置为搭建broker平台的ip地址，就可以一直实时监控设备状态了
+![42742c647a34225272ac611962ed2a1](https://github.com/user-attachments/assets/3bd90875-aa7e-4149-879e-0179b10c0772)
+
+![bb29407ed51189f2ffdc8895969720d](https://github.com/user-attachments/assets/ccad7112-c645-4989-a8d2-34ccd5f522d0)
+
+
+# 部署设备实例（device-instance）和设备模型（device-model）
+   （1） 设备实例描述设备的属性和能力，设备模型定义实际设备与模型的映射，指定 MQTT 通信通道。
+
+   （2） 设备实例可以部署，设备模型还没调通
+![image](https://github.com/user-attachments/assets/501c0204-f513-45da-bcb2-00a4863f7ae2)
+
+# 
