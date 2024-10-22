@@ -33,4 +33,8 @@
    （2） 设备实例可以部署，设备模型还没调通
 ![image](https://github.com/user-attachments/assets/501c0204-f513-45da-bcb2-00a4863f7ae2)
 
+# MQTT Broker改为在l40 linux设备上运行
+
+![image](https://github.com/user-attachments/assets/4b0874ae-8f58-4ceb-9540-2d9c0a2fa92f)
+
 # 
