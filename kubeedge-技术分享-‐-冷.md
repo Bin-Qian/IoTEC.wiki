@@ -47,8 +47,28 @@
 
 
 # 11.5 
-## 目前情况：实现cloudcore通过k8s api控制edgecore来实现模型训练
+## 实现cloudcore通过k8s api控制edgecore来实现模型训练
 （1）edgecore提前准备好代码、镜像和数据集，然后等待cloudcore对他执行部署，目录如下：
 ![image](https://github.com/user-attachments/assets/96e524ac-ea44-4eee-a24d-9cd9a2bda291)
      
-（2）为了保证将训练结果返回给cloudcore,通过http，在cloud建立flasks server 
+（2）为了保证将训练结果返回给cloudcore,通过http，在cloud建立flasks server，设置好对应目录和端口，开启server,等待edgecore的返回结果
+![image](https://github.com/user-attachments/assets/4b604511-bcd1-4feb-bf6f-6ee5a5819ad4)
+![image](https://github.com/user-attachments/assets/540779ac-48ef-43fa-9e65-49f5c7de58a1)
+
+（3）在edgecore训练代码的末尾，写好代码，准备将log发送给cloud的flask server
+![image](https://github.com/user-attachments/assets/c5a859f6-2172-4369-9a8c-57f728d6b944)
+
+（4）Cloudcore调用api，部署edgecore开启容器
+![image](https://github.com/user-attachments/assets/1f8cb2cc-eaef-44f5-b9e4-9919be82c20b)
+
+（5）Edgecore受到部署，开始响应，启动容器并训练
+![image](https://github.com/user-attachments/assets/6b28d8c0-eb3f-45fa-9e24-0a72ed23aa0b)
+![image](https://github.com/user-attachments/assets/39ff7b54-2738-46ee-a138-7217d4107b58)
+
+（6）Edgecore训练完毕，并将log通过http发送到flask server，server端对应目录下出现日志
+![image](https://github.com/user-attachments/assets/c6eb42a8-776b-4eec-9766-09390be9c8cc)
+![image](https://github.com/user-attachments/assets/0d62b3ab-4f9a-4550-bba0-dabe73e5bf17)
+![image](https://github.com/user-attachments/assets/d0b7afb9-9096-4927-961e-675b668aaf74)
+
+
+
