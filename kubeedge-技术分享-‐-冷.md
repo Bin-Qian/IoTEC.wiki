@@ -44,3 +44,11 @@
 （1） 设备的信息需要更新到device twin
 （2） edgecore和cloudcore之间是怎么协调设备信息并调用设备运行模型的
 （3） 仔细研究kubeedge device crd
+
+
+# 11.5 
+## 目前情况：实现cloudcore通过k8s api控制edgecore来实现模型训练
+（1）edgecore提前准备好代码、镜像和数据集，然后等待cloudcore对他执行部署，目录如下：
+![image](https://github.com/user-attachments/assets/96e524ac-ea44-4eee-a24d-9cd9a2bda291)
+     
+（2）为了保证将训练结果返回给cloudcore,通过http，在cloud建立flasks server 
